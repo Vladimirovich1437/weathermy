@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="screen settings-screen">
+  <header class="ios-statusbar" aria-hidden="true">
+    <span id="statusTime">15:14</span>
+    <span class="status-icons">
+      <i class="signal-icon"></i>
+      <i class="wifi-status-icon"></i>
+      <i class="battery-icon">75</i>
+    </span>
+  </header>
+
+  <section class="page-hero settings-hero">
+    <p class="page-kicker">Weather Pro</p>
+    <h1>Настройки</h1>
+    <p>Единицы измерения, уведомления и информация о проекте.</p>
+  </section>
+
+  <section class="settings-card settings-card--large" aria-labelledby="unitsTitle">
+    <div class="settings-copy">
+      <span id="unitsTitle">Единицы измерения</span>
+      <small>Температура в прогнозе</small>
+    </div>
+    <div class="segmented" role="group" aria-label="Единицы температуры">
+      <button type="button" data-unit="metric" class="segment is-active">C°</button>
+      <button type="button" data-unit="imperial" class="segment">°F</button>
+    </div>
+  </section>
+
+  <section class="settings-card">
+    <div class="settings-copy">
+      <span>Уведомления</span>
+      <small>Предупреждения о погоде</small>
+    </div>
+    <button id="notificationsToggle" type="button" class="switch is-on" aria-pressed="true" aria-label="Включить или отключить уведомления">
+      <span></span>
+    </button>
+  </section>
+
+  <button type="button" class="settings-card info-button" data-info="Источник данных: Open-Meteo API. Ключ API не требуется.">
+    <div class="settings-copy">
+      <span>Источник данных</span>
+      <small>Open-Meteo API</small>
+    </div>
+    <strong>Online</strong>
+  </button>
+
+  <section class="settings-card">
+    <div class="settings-copy">
+      <span>О приложении</span>
+      <small>Учебный проект прогноза погоды</small>
+    </div>
+    <strong>v{{ version }}</strong>
+  </section>
+
+  <button type="button" class="settings-card info-button" data-info="Приложение не отправляет персональные данные. В localStorage сохраняются только город, недавние города и настройки интерфейса.">
+    <div class="settings-copy">
+      <span>Приватность</span>
+      <small>Локальное хранение настроек</small>
+    </div>
+    <strong>Safe</strong>
+  </button>
+
+  <p id="settingsMessage" class="message-box" role="status"></p>
+</section>
+
+{% include "partials/nav.html" %}
+{% endblock %}

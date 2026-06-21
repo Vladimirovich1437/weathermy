@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="screen home-screen">
+  <header class="ios-statusbar" aria-hidden="true">
+    <span id="statusTime">15:14</span>
+    <span class="status-icons">
+      <i class="signal-icon"></i>
+      <i class="wifi-status-icon"></i>
+      <i class="battery-icon">75</i>
+    </span>
+  </header>
+
+  <section class="hero-panel" aria-label="Текущая погода">
+    <p class="home-label">Мой прогноз</p>
+
+    <div class="hero-city-row">
+      <h1 id="cityName">Москва</h1>
+      <span id="countryName" class="country-chip">Россия</span>
+    </div>
+
+    <div class="hero-temp-row">
+      <span id="currentTemp" class="temperature">--°</span>
+      <span id="currentIcon" class="hero-weather-icon" aria-hidden="true"></span>
+    </div>
+
+    <p id="conditionText" class="condition">Загружаем прогноз...</p>
+    <p id="heroRange" class="hero-range">Макс.: --°, мин.: --°</p>
+  </section>
+
+  <section class="weather-card summary-card" aria-label="Почасовой прогноз">
+    <p id="weatherSummary" class="summary-text">Собираем свежие данные о погоде...</p>
+
+    <div id="hourlyScroller" class="hourly-scroller" aria-label="Прогноз по часам">
+      <article class="hourly-item skeleton"></article>
+      <article class="hourly-item skeleton"></article>
+      <article class="hourly-item skeleton"></article>
+      <article class="hourly-item skeleton"></article>
+      <article class="hourly-item skeleton"></article>
+    </div>
+  </section>
+
+  <section class="weather-card daily-card" aria-label="Прогноз на 7 дней">
+    <div class="card-title-row">
+      <span class="calendar-icon" aria-hidden="true"></span>
+      <h2>Прогноз на 7 дней</h2>
+    </div>
+
+    <div id="forecastList" class="daily-list">
+      <article class="daily-row skeleton"></article>
+      <article class="daily-row skeleton"></article>
+      <article class="daily-row skeleton"></article>
+      <article class="daily-row skeleton"></article>
+    </div>
+  </section>
+
+  <section class="metrics-grid" aria-label="Дополнительные показатели">
+    <article class="metric-tile">
+      <span class="metric-label">Влажность</span>
+      <strong id="humidityValue">--%</strong>
+    </article>
+
+    <article class="metric-tile">
+      <span class="metric-label">Ветер</span>
+      <strong><span id="windValue">--</span> <small id="windUnit">км/ч</small></strong>
+    </article>
+
+    <article class="metric-tile">
+      <span class="metric-label">Ощущается</span>
+      <strong id="feelsLikeValue">--°</strong>
+    </article>
+  </section>
+
+  <p id="messageBox" class="message-box" role="status"></p>
+</section>
+
+{% include "partials/nav.html" %}
+{% endblock %}

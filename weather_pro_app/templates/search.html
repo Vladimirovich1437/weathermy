@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="screen search-screen">
+  <header class="ios-statusbar" aria-hidden="true">
+    <span id="statusTime">15:14</span>
+    <span class="status-icons">
+      <i class="signal-icon"></i>
+      <i class="wifi-status-icon"></i>
+      <i class="battery-icon">75</i>
+    </span>
+  </header>
+
+  <section class="page-hero search-hero">
+    <p class="page-kicker">Города и страны</p>
+    <h1>Найти погоду</h1>
+    <p>Введи название города — прогноз обновится мгновенно.</p>
+  </section>
+
+  <label class="search-field" for="citySearch">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m20 20-4.2-4.2m1.2-5.3a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/>
+    </svg>
+    <input id="citySearch" type="search" autocomplete="off" spellcheck="false" placeholder="Москва, Париж, Дубай..." aria-label="Поиск города">
+  </label>
+
+  <div class="quick-row" aria-label="Быстрый выбор">
+    <button class="quick-chip" type="button" data-city="Москва">Москва</button>
+    <button class="quick-chip" type="button" data-city="Санкт-Петербург">СПб</button>
+    <button class="quick-chip" type="button" data-city="Дубай">Дубай</button>
+  </div>
+
+  <div class="section-title-row">
+    <h2>Недавно смотрели</h2>
+    <span aria-hidden="true">›</span>
+  </div>
+
+  <div id="cityResults" class="city-list" aria-live="polite">
+    <button class="city-card" data-city="Москва">
+      <span>Москва, Россия</span>
+      <span class="city-weather"><span>☁️</span> 15°</span>
+    </button>
+    <button class="city-card" data-city="Лондон">
+      <span>Лондон</span>
+      <span class="city-weather"><span>🌧️</span> 18°</span>
+    </button>
+    <button class="city-card" data-city="Дубай">
+      <span>Дубай</span>
+      <span class="city-weather"><span>☀️</span> 29°</span>
+    </button>
+    <button class="city-card" data-city="Нью-Йорк">
+      <span>Нью-Йорк</span>
+      <span class="city-weather"><span>☁️</span> 23°</span>
+    </button>
+  </div>
+
+  <p id="searchHint" class="message-box" role="status"></p>
+</section>
+
+{% include "partials/nav.html" %}
+{% endblock %}

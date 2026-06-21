@@ -1,0 +1,564 @@
+/* ==========================================================================
+   WEATHER PRO — PATCH 04 PREMIUM POLISH
+   Файл: static/css/premium-polish.css
+
+   Этот файл подключается ПОСЛЕ design-system.css и styles.css.
+   Он не ломает старые шаблоны, а делает главный экран дороже:
+   глубже фон, сильнее стекло, лучше контраст, исправление обрезки hourly-card.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. More premium app shell
+   -------------------------------------------------------------------------- */
+
+:root {
+  --premium-blue-1: #7bc9f1;
+  --premium-blue-2: #34aee2;
+  --premium-blue-3: #1688ca;
+  --premium-card-blue: rgba(20, 151, 211, 0.38);
+  --premium-card-deep: rgba(8, 92, 148, 0.34);
+  --premium-white: rgba(255, 255, 255, 0.96);
+}
+
+body.app-page {
+  background:
+    radial-gradient(circle at 18% 8%, rgba(123, 201, 241, 0.20), transparent 28%),
+    radial-gradient(circle at 84% 0%, rgba(109, 142, 255, 0.16), transparent 26%),
+    linear-gradient(135deg, #06101f 0%, #081527 46%, #040a13 100%);
+}
+
+.phone-shell {
+  background: #0b1324;
+  box-shadow:
+    0 34px 95px rgba(0, 0, 0, 0.58),
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.phone-shell[data-scene="day"],
+.phone-shell.theme-day {
+  --bg-overlay-1: rgba(23, 122, 180, 0.02);
+  --bg-overlay-2: rgba(2, 46, 86, 0.20);
+  --screen-bg:
+    radial-gradient(ellipse at 50% -5%, rgba(255, 255, 255, 0.92) 0 7%, rgba(255, 255, 255, 0.34) 13%, transparent 29%),
+    radial-gradient(ellipse at 25% 17%, rgba(255, 255, 255, 0.35) 0 8%, transparent 23%),
+    radial-gradient(ellipse at 82% 24%, rgba(255, 255, 255, 0.26) 0 8%, transparent 24%),
+    linear-gradient(180deg, #8ed2f3 0%, #4db8e6 42%, #209cd5 100%);
+}
+
+.phone-shell::after {
+  background:
+    radial-gradient(circle at 50% -9%, rgba(255, 255, 255, 0.58), transparent 30%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 28%, rgba(0, 44, 93, 0.18)),
+    radial-gradient(circle at 100% 46%, rgba(255, 255, 255, 0.10), transparent 27%),
+    radial-gradient(circle at 0% 82%, rgba(255, 255, 255, 0.12), transparent 30%);
+  mix-blend-mode: screen;
+}
+
+/* Cloud-like blurred layers */
+.phone-shell .atmosphere::before,
+.phone-shell .atmosphere::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  filter: blur(22px);
+  opacity: 0.44;
+  transform: rotate(-8deg);
+}
+
+.phone-shell .atmosphere::before {
+  width: 360px;
+  height: 86px;
+  left: -52px;
+  top: 78px;
+  border-radius: 999px;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(255, 255, 255, 0.42), transparent 55%),
+    radial-gradient(ellipse at 58% 45%, rgba(255, 255, 255, 0.34), transparent 58%),
+    radial-gradient(ellipse at 92% 55%, rgba(255, 255, 255, 0.22), transparent 52%);
+}
+
+.phone-shell .atmosphere::after {
+  width: 310px;
+  height: 76px;
+  right: -72px;
+  top: 244px;
+  border-radius: 999px;
+  background:
+    radial-gradient(ellipse at 30% 48%, rgba(255, 255, 255, 0.28), transparent 58%),
+    radial-gradient(ellipse at 75% 54%, rgba(255, 255, 255, 0.18), transparent 54%);
+  opacity: 0.31;
+}
+
+/* --------------------------------------------------------------------------
+   2. Fix home spacing and clipping
+   -------------------------------------------------------------------------- */
+
+.screen {
+  padding-left: 22px;
+  padding-right: 22px;
+}
+
+.home-screen {
+  padding-top: 4px;
+  padding-bottom: 104px;
+}
+
+.ios-statusbar {
+  height: 31px;
+  padding: 0 14px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-shadow: 0 2px 12px rgba(0, 64, 120, 0.20);
+}
+
+.ios-statusbar .battery {
+  min-width: 34px;
+  height: 18px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.88);
+  color: rgba(37, 136, 189, 0.95);
+  font-size: 11px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.08);
+}
+
+.hero-panel {
+  padding: 21px 4px 24px;
+}
+
+.home-label {
+  margin-bottom: 5px;
+  font-size: 13px;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.72);
+  text-transform: none;
+}
+
+.hero-city-row {
+  justify-content: center;
+}
+
+.hero-city-row h1 {
+  font-size: 42px;
+  line-height: 0.94;
+  font-weight: 760;
+  letter-spacing: -0.07em;
+  text-shadow:
+    0 3px 18px rgba(0, 80, 145, 0.20),
+    0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.country-chip {
+  min-height: 24px;
+  margin-top: 8px;
+  padding: 5px 13px;
+  background: rgba(255, 255, 255, 0.20);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.82);
+  font-weight: 800;
+}
+
+.hero-temp-row {
+  min-height: 104px;
+  margin-top: 20px;
+  gap: 13px;
+}
+
+.temperature {
+  font-size: 104px;
+  line-height: 0.78;
+  font-weight: 240;
+  letter-spacing: -0.105em;
+  text-shadow:
+    0 18px 44px rgba(0, 91, 150, 0.22),
+    0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.hero-weather-icon {
+  width: 78px;
+  height: 78px;
+  filter:
+    drop-shadow(0 17px 28px rgba(0, 86, 142, 0.24))
+    drop-shadow(0 0 16px rgba(255, 255, 255, 0.35));
+}
+
+.condition {
+  margin-top: 0;
+  font-size: 17px;
+  font-weight: 820;
+  letter-spacing: -0.035em;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.hero-range {
+  margin-top: 7px;
+  font-size: 17px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+/* --------------------------------------------------------------------------
+   3. Premium glass cards
+   -------------------------------------------------------------------------- */
+
+.summary-card,
+.daily-card,
+.metric-mini,
+.bottom-nav {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0.06)),
+    linear-gradient(180deg, var(--premium-card-blue), var(--premium-card-deep));
+  border: 1px solid rgba(255, 255, 255, 0.29);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -1px 0 rgba(0, 62, 119, 0.16),
+    0 18px 50px rgba(0, 91, 145, 0.23),
+    0 8px 22px rgba(0, 0, 0, 0.10);
+  backdrop-filter: blur(34px) saturate(180%);
+  -webkit-backdrop-filter: blur(34px) saturate(180%);
+}
+
+.summary-card::before,
+.daily-card::before,
+.metric-mini::before,
+.bottom-nav::before {
+  background:
+    radial-gradient(circle at 14% 0%, rgba(255, 255, 255, 0.36), transparent 34%),
+    linear-gradient(120deg, rgba(255, 255, 255, 0.22), transparent 36%, rgba(255, 255, 255, 0.10));
+}
+
+.summary-card {
+  border-radius: 28px;
+  padding: 20px 18px 18px;
+  overflow: visible;
+}
+
+.summary-text {
+  margin: 0 0 17px;
+  font-size: 18px;
+  line-height: 1.25;
+  font-weight: 620;
+  letter-spacing: -0.035em;
+  color: rgba(255, 255, 255, 0.96);
+}
+
+.hourly-scroller {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 55px;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-top: 14px;
+  padding-bottom: 2px;
+  border-top: 1px solid rgba(255, 255, 255, 0.20);
+  scrollbar-width: none;
+}
+
+.hourly-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.hourly-item {
+  min-height: 95px;
+  display: grid;
+  justify-items: center;
+  align-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+  color: rgba(255, 255, 255, 0.96);
+}
+
+.hourly-time {
+  font-size: 14px;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+}
+
+.hourly-icon {
+  width: 31px;
+  height: 31px;
+  filter: drop-shadow(0 8px 13px rgba(0, 76, 125, 0.18));
+}
+
+.hourly-temp {
+  font-size: 18px;
+  font-weight: 850;
+  letter-spacing: -0.045em;
+}
+
+.daily-card {
+  margin-top: 16px;
+  border-radius: 28px;
+  padding: 16px 18px 13px;
+  overflow: visible;
+}
+
+.card-title {
+  gap: 8px;
+  padding-bottom: 12px;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.10em;
+}
+
+.card-title svg {
+  opacity: 0.76;
+}
+
+.daily-list {
+  display: grid;
+}
+
+.daily-row {
+  min-height: 53px;
+  display: grid;
+  grid-template-columns: 82px 42px 42px 1fr 42px;
+  align-items: center;
+  gap: 8px;
+}
+
+.daily-row + .daily-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.daily-day {
+  font-size: 19px;
+  font-weight: 850;
+  letter-spacing: -0.055em;
+}
+
+.daily-icon {
+  width: 31px;
+  height: 31px;
+  justify-self: center;
+  filter: drop-shadow(0 8px 13px rgba(0, 76, 125, 0.18));
+}
+
+.daily-min {
+  color: rgba(196, 239, 255, 0.85);
+  font-size: 17px;
+  font-weight: 820;
+}
+
+.daily-max {
+  font-size: 18px;
+  font-weight: 850;
+}
+
+.temp-track {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(19, 126, 177, 0.42);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 76, 122, 0.28),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.temp-fill {
+  height: 100%;
+  border-radius: inherit;
+  background:
+    linear-gradient(90deg, #6be6c8 0%, #b9ee75 52%, #ffe443 100%);
+  box-shadow:
+    0 0 13px rgba(255, 228, 67, 0.28),
+    0 0 10px rgba(107, 230, 200, 0.20);
+}
+
+.temp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.28),
+    0 0 12px rgba(255, 255, 255, 0.7);
+}
+
+/* --------------------------------------------------------------------------
+   4. Premium mini metrics
+   -------------------------------------------------------------------------- */
+
+.metrics-grid {
+  margin-top: 16px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding-bottom: 10px;
+}
+
+.metric-mini {
+  min-height: 74px;
+  border-radius: 21px;
+  padding: 13px 12px;
+}
+
+.metric-mini__label {
+  color: rgba(230, 249, 255, 0.75);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.055em;
+}
+
+.metric-mini__value {
+  margin-top: 12px;
+  font-size: 25px;
+  font-weight: 860;
+  letter-spacing: -0.06em;
+}
+
+.metric-mini__unit {
+  margin-left: 2px;
+  font-size: 11px;
+  font-weight: 850;
+}
+
+/* --------------------------------------------------------------------------
+   5. Navigation glow
+   -------------------------------------------------------------------------- */
+
+.bottom-nav {
+  width: 214px;
+  height: 61px;
+  bottom: calc(var(--safe-bottom) + 9px);
+  border-radius: 999px;
+  padding: 7px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    0 22px 52px rgba(0, 69, 122, 0.30),
+    0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.nav-link {
+  height: 47px;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.nav-link.is-active {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.10));
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 8px 22px rgba(0, 93, 150, 0.22);
+}
+
+.nav-link svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 2.05;
+}
+
+/* --------------------------------------------------------------------------
+   6. Search/settings/offline polish too
+   -------------------------------------------------------------------------- */
+
+.search-field,
+.city-card,
+.settings-row,
+.settings-group,
+.offline-card {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.07)),
+    rgba(31, 151, 207, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 14px 35px rgba(0, 91, 145, 0.17);
+  backdrop-filter: blur(30px) saturate(175%);
+  -webkit-backdrop-filter: blur(30px) saturate(175%);
+}
+
+.search-field,
+.city-card {
+  border-radius: 22px;
+}
+
+.city-card {
+  min-height: 66px;
+}
+
+.settings-row,
+.settings-group {
+  border-radius: 22px;
+}
+
+/* --------------------------------------------------------------------------
+   7. Mobile tuning
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 480px) {
+  .home-screen {
+    padding-top: 4px;
+  }
+
+  .phone-shell {
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 390px) {
+  .screen {
+    padding-left: 19px;
+    padding-right: 19px;
+  }
+
+  .hero-city-row h1 {
+    font-size: 39px;
+  }
+
+  .temperature {
+    font-size: 97px;
+  }
+
+  .hero-weather-icon {
+    width: 70px;
+    height: 70px;
+  }
+
+  .summary-card,
+  .daily-card {
+    border-radius: 25px;
+  }
+
+  .daily-row {
+    grid-template-columns: 74px 38px 38px 1fr 38px;
+    gap: 7px;
+  }
+
+  .daily-day {
+    font-size: 18px;
+  }
+
+  .metrics-grid {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 360px) {
+  .screen {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .temperature {
+    font-size: 88px;
+  }
+
+  .hero-city-row h1 {
+    font-size: 35px;
+  }
+
+  .daily-row {
+    grid-template-columns: 66px 34px 34px 1fr 34px;
+  }
+
+  .metric-mini__value {
+    font-size: 22px;
+  }
+}

@@ -1,0 +1,1453 @@
+/* ==========================================================================
+   WEATHER PRO — ULTRA UI V2
+   Жидкое стекло, контрастный sky-background, Apple-inspired layout.
+   Файл: static/css/styles.css
+   ========================================================================== */
+
+:root {
+  --app-width: 402px;
+  --app-min-height: 874px;
+  --safe-top: 16px;
+  --safe-bottom: 18px;
+  --card-blue: rgba(21, 146, 208, 0.42);
+  --card-blue-strong: rgba(19, 139, 205, 0.55);
+  --card-night: rgba(28, 38, 72, 0.58);
+  --line-soft: rgba(255, 255, 255, 0.18);
+  --text-hard: rgba(255, 255, 255, 0.98);
+  --text-mid: rgba(255, 255, 255, 0.76);
+  --text-soft: rgba(255, 255, 255, 0.56);
+  --blue-glow: rgba(87, 204, 255, 0.55);
+  --lime-glow: rgba(215, 230, 93, 0.85);
+}
+
+html {
+  background: #07101f;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--text-hard);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 8% 8%, rgba(80, 185, 255, 0.20), transparent 30%),
+    radial-gradient(circle at 92% 2%, rgba(166, 139, 250, 0.16), transparent 28%),
+    linear-gradient(140deg, #07101f, #091321 48%, #030914);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.phone-shell {
+  width: min(100%, var(--app-width));
+  min-height: var(--app-min-height);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 42px;
+  background: #72b8df;
+  box-shadow:
+    0 54px 130px rgba(0, 0, 0, 0.58),
+    0 0 0 1px rgba(255, 255, 255, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.phone-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.04) 30%, rgba(0, 94, 152, 0.18) 100%),
+    radial-gradient(ellipse at 50% -8%, rgba(255, 255, 255, 0.92) 0 5%, rgba(255, 255, 255, 0.45) 12%, transparent 33%),
+    linear-gradient(180deg, #5eb3df 0%, #45a3d2 37%, #3ba1d1 100%);
+}
+
+.phone-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 42% 4%, rgba(255, 255, 255, 0.72), transparent 24%),
+    radial-gradient(ellipse at 15% 26%, rgba(255, 255, 255, 0.20), transparent 24%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.10), transparent 38%, rgba(0, 67, 119, 0.13));
+  mix-blend-mode: screen;
+}
+
+.phone-shell[data-scene="night"] {
+  background: #0c1431;
+}
+
+.phone-shell[data-scene="night"]::before {
+  background:
+    radial-gradient(ellipse at 52% -8%, rgba(150, 170, 255, 0.22) 0 8%, transparent 29%),
+    radial-gradient(circle at 18% 16%, rgba(70, 105, 210, 0.23), transparent 28%),
+    linear-gradient(180deg, #071029 0%, #121937 48%, #20294d 100%);
+}
+
+.phone-shell[data-scene="night"]::after {
+  background:
+    radial-gradient(circle at 50% -10%, rgba(255, 255, 255, 0.14), transparent 30%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 42%, rgba(0, 0, 0, 0.18));
+}
+
+/* --------------------------------------------------------------------------
+   Background atmosphere
+   -------------------------------------------------------------------------- */
+
+.sky-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sky-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(12px);
+  opacity: 0.7;
+}
+
+.sky-orb--sun {
+  width: 210px;
+  height: 210px;
+  left: 96px;
+  top: -82px;
+  background: rgba(255, 255, 255, 0.60);
+  animation: orbPulse 8s ease-in-out infinite alternate;
+}
+
+.sky-orb--blue {
+  width: 240px;
+  height: 240px;
+  right: -112px;
+  top: 180px;
+  background: rgba(0, 180, 255, 0.26);
+  filter: blur(36px);
+  animation: floatSlow 10s ease-in-out infinite alternate;
+}
+
+.sky-cloud {
+  position: absolute;
+  height: 48px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.30);
+  filter: blur(14px);
+  transform: rotate(-6deg);
+  animation: cloudDrift 22s linear infinite;
+}
+
+.sky-cloud::before,
+.sky-cloud::after {
+  content: "";
+  position: absolute;
+  bottom: 6px;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.sky-cloud::before {
+  width: 82px;
+  height: 82px;
+  left: 38px;
+}
+
+.sky-cloud::after {
+  width: 112px;
+  height: 112px;
+  right: 44px;
+}
+
+.sky-cloud--one {
+  width: 250px;
+  left: -74px;
+  top: 124px;
+}
+
+.sky-cloud--two {
+  width: 290px;
+  right: -98px;
+  top: 52px;
+  opacity: 0.42;
+  animation-duration: 28s;
+}
+
+.sky-cloud--three {
+  width: 330px;
+  left: 38px;
+  top: 250px;
+  opacity: 0.18;
+  animation-duration: 34s;
+}
+
+.star-layer {
+  position: absolute;
+  inset: 0;
+  display: none;
+  opacity: 0.72;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.85) 0 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.48) 0 1px, transparent 1.5px);
+  background-size: 58px 58px, 96px 96px;
+  background-position: 8px 4px, 28px 34px;
+  animation: starsMove 48s linear infinite;
+}
+
+.phone-shell[data-scene="night"] .star-layer {
+  display: block;
+}
+
+.phone-shell[data-scene="night"] .sky-cloud {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.phone-shell[data-scene="night"] .sky-orb--sun {
+  background: rgba(138, 161, 255, 0.18);
+}
+
+/* --------------------------------------------------------------------------
+   Screen common
+   -------------------------------------------------------------------------- */
+
+.screen {
+  min-height: var(--app-min-height);
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 22px 112px;
+  animation: screenEnter 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.home-screen {
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.home-screen::-webkit-scrollbar {
+  display: none;
+}
+
+.ios-statusbar {
+  height: 31px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px 0 14px;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+}
+
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.signal-icon {
+  width: 24px;
+  height: 16px;
+  display: inline-block;
+  background:
+    linear-gradient(to top, rgba(255,255,255,.95) 0 28%, transparent 28%) 0 100% / 4px 100% no-repeat,
+    linear-gradient(to top, rgba(255,255,255,.95) 0 46%, transparent 46%) 7px 100% / 4px 100% no-repeat,
+    linear-gradient(to top, rgba(255,255,255,.95) 0 65%, transparent 65%) 14px 100% / 4px 100% no-repeat,
+    linear-gradient(to top, rgba(255,255,255,.95) 0 84%, transparent 84%) 21px 100% / 4px 100% no-repeat;
+  opacity: .85;
+}
+
+.wifi-status-icon {
+  width: 19px;
+  height: 14px;
+  display: inline-block;
+  border: 3px solid rgba(255, 255, 255, 0.92);
+  border-left-color: transparent;
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+  border-radius: 16px 16px 0 0;
+  position: relative;
+}
+
+.wifi-status-icon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  transform: translateX(-50%);
+}
+
+.battery-icon {
+  width: 31px;
+  height: 17px;
+  border-radius: 5px;
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  color: rgba(20, 87, 123, 0.72);
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 10px;
+  font-weight: 800;
+  font-style: normal;
+}
+
+.battery-icon::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: 5px;
+  width: 2px;
+  height: 7px;
+  border-radius: 0 2px 2px 0;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+/* --------------------------------------------------------------------------
+   Liquid cards
+   -------------------------------------------------------------------------- */
+
+.liquid-card,
+.search-field,
+.city-card,
+.settings-row,
+.settings-group,
+.offline-card,
+.bottom-nav {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.075)),
+    var(--card-blue);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.40),
+    inset 0 -1px 1px rgba(0, 66, 118, 0.10),
+    0 18px 45px rgba(0, 90, 150, 0.20),
+    0 7px 16px rgba(0, 0, 0, 0.10);
+  backdrop-filter: blur(30px) saturate(175%);
+  -webkit-backdrop-filter: blur(30px) saturate(175%);
+}
+
+.liquid-card::before,
+.search-field::before,
+.city-card::before,
+.settings-row::before,
+.settings-group::before,
+.offline-card::before,
+.bottom-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(120deg, rgba(255, 255, 255, 0.42), transparent 24%, transparent 74%, rgba(255, 255, 255, 0.16)),
+    radial-gradient(circle at 10% 0%, rgba(255, 255, 255, 0.28), transparent 34%);
+  opacity: .82;
+}
+
+.liquid-card > *,
+.search-field > *,
+.city-card > *,
+.settings-row > *,
+.settings-group > *,
+.offline-card > *,
+.bottom-nav > * {
+  position: relative;
+  z-index: 1;
+}
+
+.phone-shell[data-scene="night"] .liquid-card,
+.phone-shell[data-scene="night"] .search-field,
+.phone-shell[data-scene="night"] .city-card,
+.phone-shell[data-scene="night"] .settings-row,
+.phone-shell[data-scene="night"] .settings-group,
+.phone-shell[data-scene="night"] .offline-card,
+.phone-shell[data-scene="night"] .bottom-nav {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.06)),
+    var(--card-night);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    0 20px 54px rgba(0, 0, 0, 0.28);
+}
+
+/* --------------------------------------------------------------------------
+   Home hero
+   -------------------------------------------------------------------------- */
+
+.hero-panel {
+  padding: 50px 8px 42px;
+  text-align: center;
+  color: var(--text-hard);
+}
+
+.home-label {
+  margin: 0 0 5px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.18);
+}
+
+.hero-city-row {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.hero-city-row h1 {
+  margin: 0;
+  max-width: 330px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-hard);
+  font-size: 40px;
+  line-height: .98;
+  font-weight: 560;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  text-shadow: 0 5px 26px rgba(0, 0, 0, 0.20);
+}
+
+.country-chip {
+  min-height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 11px;
+  font-weight: 760;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.country-chip:empty {
+  display: none;
+}
+
+.hero-temp-row {
+  min-height: 122px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 14px;
+}
+
+.temperature {
+  color: var(--text-hard);
+  font-size: 112px;
+  line-height: .8;
+  font-weight: 210;
+  letter-spacing: -0.095em;
+  text-shadow:
+    0 8px 34px rgba(0, 0, 0, 0.18),
+    0 0 36px rgba(255, 255, 255, 0.16);
+}
+
+.hero-weather-icon {
+  width: 82px;
+  height: 82px;
+  display: grid;
+  place-items: center;
+  margin-left: 8px;
+  filter:
+    drop-shadow(0 15px 24px rgba(0, 82, 122, 0.28))
+    drop-shadow(0 0 18px rgba(255, 255, 255, 0.20));
+}
+
+.condition {
+  margin: 5px auto 0;
+  max-width: 310px;
+  color: rgba(255, 255, 255, 0.91);
+  font-size: 20px;
+  line-height: 1.1;
+  font-weight: 560;
+  letter-spacing: -0.035em;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.16);
+}
+
+.hero-range {
+  margin: 7px 0 0;
+  color: rgba(255, 255, 255, 0.90);
+  font-size: 19px;
+  line-height: 1.1;
+  font-weight: 560;
+  letter-spacing: -0.035em;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.14);
+}
+
+/* --------------------------------------------------------------------------
+   Cards: summary, hourly, daily
+   -------------------------------------------------------------------------- */
+
+.weather-card {
+  border-radius: 28px;
+}
+
+.summary-card {
+  padding: 24px 18px 18px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.075)),
+    var(--card-blue-strong);
+}
+
+.summary-text {
+  margin: 0 0 18px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 20px;
+  line-height: 1.22;
+  font-weight: 460;
+  letter-spacing: -0.043em;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.14);
+}
+
+.hourly-scroller {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 54px;
+  gap: 9px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  padding: 13px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.20);
+  scrollbar-width: none;
+}
+
+.hourly-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.hourly-item {
+  min-height: 116px;
+  display: grid;
+  justify-items: center;
+  align-content: space-between;
+  gap: 8px;
+  scroll-snap-align: start;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.hourly-time {
+  font-size: 14px;
+  font-weight: 760;
+  letter-spacing: -0.02em;
+}
+
+.hourly-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+}
+
+.hourly-temp {
+  font-size: 18px;
+  font-weight: 760;
+  letter-spacing: -0.035em;
+}
+
+.hourly-pop {
+  min-height: 13px;
+  color: rgba(197, 240, 255, 0.90);
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 750;
+}
+
+.daily-card {
+  margin-top: 18px;
+  padding: 17px 17px 8px;
+}
+
+.card-title-row {
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 12px;
+  color: rgba(224, 247, 255, 0.78);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.card-title-row h2 {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 790;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.calendar-icon {
+  width: 17px;
+  height: 17px;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  position: relative;
+  opacity: .9;
+}
+
+.calendar-icon::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: 4px;
+  border-top: 2px solid currentColor;
+}
+
+.daily-list {
+  display: grid;
+}
+
+.daily-row {
+  min-height: 57px;
+  display: grid;
+  grid-template-columns: 76px 42px 46px 1fr 50px;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.daily-row + .daily-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.daily-day {
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 570;
+  letter-spacing: -0.042em;
+}
+
+.daily-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+}
+
+.daily-min,
+.daily-max {
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 590;
+  letter-spacing: -0.04em;
+}
+
+.daily-min {
+  color: rgba(203, 238, 251, 0.66);
+  text-align: right;
+}
+
+.daily-max {
+  color: rgba(255, 255, 255, 0.97);
+  text-align: right;
+}
+
+.temp-bar {
+  height: 7px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(0, 119, 169, 0.26);
+  box-shadow: inset 0 1px 2px rgba(0, 66, 118, 0.18);
+}
+
+.temp-bar__range {
+  position: absolute;
+  left: var(--bar-left, 8%);
+  width: var(--bar-width, 68%);
+  top: 0;
+  bottom: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #83d8a8, #d6e45c 72%, #ffe16b);
+  box-shadow: 0 0 14px rgba(226, 233, 92, 0.45);
+}
+
+.temp-bar__dot {
+  position: absolute;
+  left: var(--dot-left, 50%);
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(0, 91, 140, 0.28);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.50);
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.metric-tile {
+  min-height: 74px;
+  border-radius: 22px;
+  padding: 13px 12px;
+  display: grid;
+  align-content: space-between;
+}
+
+.metric-label {
+  color: rgba(230, 249, 255, 0.70);
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 780;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.metric-tile strong {
+  color: rgba(255, 255, 255, 0.97);
+  font-size: 23px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+}
+
+.metric-tile small {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 11px;
+  font-weight: 720;
+  letter-spacing: -0.02em;
+}
+
+.message-box {
+  min-height: 20px;
+  margin: 14px 2px 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 12px;
+  font-weight: 620;
+}
+
+/* --------------------------------------------------------------------------
+   Weather SVG icons
+   -------------------------------------------------------------------------- */
+
+.weather-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.weather-svg .sun {
+  fill: #ffe36e;
+  filter: drop-shadow(0 0 8px rgba(255, 222, 77, .6));
+}
+
+.weather-svg .ray {
+  stroke: #ffe36e;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.weather-svg .cloud {
+  fill: rgba(255, 255, 255, .96);
+  filter: drop-shadow(0 5px 10px rgba(0, 74, 132, .16));
+}
+
+.weather-svg .rain {
+  stroke: #6ee7ff;
+  stroke-width: 4;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px rgba(82, 214, 255, .5));
+}
+
+.weather-svg .snow {
+  stroke: #eaffff;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.weather-svg .bolt {
+  fill: #ffe66c;
+  filter: drop-shadow(0 0 8px rgba(255, 230, 108, .65));
+}
+
+.weather-svg .fog-line {
+  stroke: rgba(255, 255, 255, .85);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+/* --------------------------------------------------------------------------
+   Search page, settings, offline compatibility
+   -------------------------------------------------------------------------- */
+
+.search-screen,
+.settings-screen {
+  padding-top: 60px;
+}
+
+.search-field {
+  height: 48px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 15px;
+  margin-bottom: 22px;
+}
+
+.search-field svg {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.78);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.search-field input {
+  width: 100%;
+  min-width: 0;
+  color: white;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font-size: 14px;
+  font-weight: 560;
+}
+
+.search-field input::placeholder {
+  color: rgba(255, 255, 255, .62);
+}
+
+.section-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 2px 14px;
+}
+
+.section-title-row h1,
+.settings-title {
+  margin: 0;
+  color: white;
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 560;
+  letter-spacing: -0.055em;
+  text-shadow: 0 4px 22px rgba(0, 0, 0, .18);
+}
+
+.section-title-row span {
+  color: rgba(255, 255, 255, .84);
+  font-size: 30px;
+  line-height: .8;
+}
+
+.city-list {
+  display: grid;
+  gap: 12px;
+}
+
+.city-card {
+  min-height: 64px;
+  width: 100%;
+  border-radius: 21px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+  text-align: left;
+  transition: transform 220ms cubic-bezier(.16, 1.22, .32, 1), border-color 220ms ease;
+}
+
+.city-card:hover {
+  transform: translateY(-2px) scale(1.012);
+  border-color: rgba(255, 255, 255, .42);
+}
+
+.city-card:active {
+  transform: scale(.985);
+}
+
+.city-card > span:first-child {
+  font-size: 18px;
+  font-weight: 590;
+  letter-spacing: -0.035em;
+}
+
+.city-weather {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.settings-title {
+  margin-bottom: 24px;
+  font-size: 30px;
+}
+
+.settings-group,
+.settings-row {
+  width: 100%;
+  min-height: 56px;
+  border-radius: 21px;
+  padding: 0 17px;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+}
+
+.settings-group {
+  min-height: 72px;
+  align-items: flex-start;
+  padding-top: 14px;
+}
+
+.settings-label,
+.settings-row {
+  font-size: 14px;
+  font-weight: 620;
+}
+
+.segmented {
+  width: 150px;
+  height: 32px;
+  padding: 3px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, .14);
+}
+
+.segment {
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  color: rgba(255, 255, 255, .60);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 760;
+}
+
+.segment.is-active {
+  color: white;
+  background: rgba(255, 255, 255, .28);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .26), 0 5px 14px rgba(0,0,0,.12);
+}
+
+.switch {
+  width: 44px;
+  height: 25px;
+  padding: 3px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255,255,255,.22);
+}
+
+.switch span {
+  display: block;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 3px 8px rgba(0,0,0,.22);
+  transition: transform 230ms cubic-bezier(.16, 1.22, .32, 1);
+}
+
+.switch.is-on {
+  background: #34f56b;
+}
+
+.switch.is-on span {
+  transform: translateX(19px);
+}
+
+.info-button {
+  text-align: left;
+}
+
+.about-row span:last-child {
+  color: rgba(255, 255, 255, .76);
+  font-size: 13px;
+}
+
+.offline-screen {
+  min-height: var(--app-min-height);
+  display: grid;
+  place-items: center;
+  padding: 72px 22px 112px;
+}
+
+.offline-card {
+  width: 100%;
+  max-width: 292px;
+  min-height: 248px;
+  border-radius: 30px;
+  padding: 34px 24px 26px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 18px;
+}
+
+.offline-card h1 {
+  margin: 0;
+  max-width: 220px;
+  color: white;
+  font-size: 29px;
+  line-height: .92;
+  font-weight: 560;
+  letter-spacing: -0.06em;
+  text-align: center;
+}
+
+.offline-card p {
+  margin: 0;
+  color: rgba(255,255,255,.72);
+  font-size: 11px;
+  text-align: center;
+}
+
+.wifi-icon {
+  position: relative;
+  width: 96px;
+  height: 74px;
+}
+
+.wifi-icon span {
+  position: absolute;
+  left: 50%;
+  border: 3px solid rgba(255, 255, 255, .90);
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  transform: translateX(-50%);
+}
+
+.wifi-icon span:nth-child(1) { top: 6px; width: 72px; height: 36px; }
+.wifi-icon span:nth-child(2) { top: 22px; width: 50px; height: 26px; }
+.wifi-icon span:nth-child(3) { top: 39px; width: 28px; height: 15px; }
+
+.wifi-icon i {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: rgba(255,255,255,.90);
+}
+
+.wifi-icon::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 49%;
+  height: 2px;
+  background: #ff3b30;
+  transform: rotate(-38deg);
+  box-shadow: 0 0 14px rgba(255, 59, 48, .34);
+}
+
+.retry-button {
+  min-width: 112px;
+  height: 38px;
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: 999px;
+  padding: 0 20px;
+  color: white;
+  background: rgba(255, 255, 255, .20);
+  font-size: 13px;
+  font-weight: 700;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* --------------------------------------------------------------------------
+   Bottom navigation
+   -------------------------------------------------------------------------- */
+
+.bottom-nav {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--safe-bottom) + 12px);
+  z-index: 40;
+  width: 210px;
+  height: 64px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  padding: 8px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.08)),
+    rgba(92, 180, 220, 0.34);
+  border-color: rgba(255, 255, 255, 0.26);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.40),
+    0 18px 40px rgba(0, 91, 149, 0.26),
+    0 0 0 1px rgba(255,255,255,.08);
+}
+
+.nav-link {
+  height: 48px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, .72);
+  transition:
+    transform 220ms cubic-bezier(.16, 1.22, .32, 1),
+    background 220ms ease,
+    color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.nav-link svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-link.is-active {
+  color: white;
+  background: rgba(255, 255, 255, .18);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.22),
+    0 10px 18px rgba(0, 97, 157, .14);
+}
+
+.nav-link:hover {
+  color: white;
+  transform: translateY(-1px);
+}
+
+.nav-link:active {
+  transform: scale(.94);
+}
+
+/* --------------------------------------------------------------------------
+   Loading and animations
+   -------------------------------------------------------------------------- */
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  color: transparent !important;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-110%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.30), transparent);
+  animation: skeletonMove 1.35s ease infinite;
+}
+
+@keyframes screenEnter {
+  from { opacity: 0; transform: translateY(16px) scale(.985); filter: blur(8px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes skeletonMove {
+  to { transform: translateX(110%); }
+}
+
+@keyframes orbPulse {
+  from { transform: scale(.96); opacity: .62; }
+  to { transform: scale(1.08); opacity: .82; }
+}
+
+@keyframes floatSlow {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-18px, -22px, 0); }
+}
+
+@keyframes cloudDrift {
+  from { transform: translateX(-18px) rotate(-6deg); }
+  to { transform: translateX(34px) rotate(-6deg); }
+}
+
+@keyframes starsMove {
+  from { background-position: 8px 4px, 28px 34px; }
+  to { background-position: 8px 220px, 28px 292px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-page {
+    padding: 0;
+    place-items: stretch;
+  }
+
+  .phone-shell {
+    width: 100%;
+    min-height: 100vh;
+    border-radius: 0;
+  }
+
+  .screen,
+  .offline-screen {
+    min-height: 100vh;
+  }
+}
+
+@media (max-width: 380px) {
+  .screen {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .temperature {
+    font-size: 96px;
+  }
+
+  .hero-city-row h1 {
+    font-size: 34px;
+  }
+
+  .summary-text {
+    font-size: 18px;
+  }
+
+  .daily-row {
+    grid-template-columns: 65px 36px 40px 1fr 44px;
+    gap: 6px;
+  }
+
+  .daily-day,
+  .daily-min,
+  .daily-max {
+    font-size: 18px;
+  }
+}
+
+
+/* ==========================================================================
+   PATCH 03 — FIX SCALE / PHONE HEIGHT / HOME SCREEN SCROLL
+   Причина фикса:
+   главный экран содержит больше блоков, поэтому вся "трубка" становилась длинной.
+   Теперь высота телефона фиксируется, а скролл работает внутри экрана.
+   ========================================================================== */
+
+:root {
+  --app-width: 390px;
+  --app-height: 844px;
+  --app-min-height: 844px;
+  --safe-top: 14px;
+  --safe-bottom: 18px;
+}
+
+.app-page {
+  min-height: 100dvh;
+  padding: 18px;
+  align-items: center;
+  justify-items: center;
+}
+
+.phone-shell {
+  width: min(100%, var(--app-width));
+  height: min(var(--app-height), calc(100dvh - 36px));
+  min-height: 0;
+  max-height: 874px;
+  border-radius: 38px;
+}
+
+.screen {
+  height: 100%;
+  min-height: 0;
+  padding: 10px 22px 104px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.screen::-webkit-scrollbar {
+  display: none;
+}
+
+.home-screen {
+  height: 100%;
+  min-height: 0;
+  padding-top: 6px;
+  overflow-y: auto;
+}
+
+/* Делаем hero компактнее, чтобы первый экран выглядел как приложение, а не длинная веб-страница */
+.ios-statusbar {
+  height: 32px;
+}
+
+.hero-panel {
+  padding: 28px 6px 25px;
+}
+
+.home-label {
+  margin-bottom: 5px;
+}
+
+.hero-city-row h1 {
+  font-size: 38px;
+}
+
+.hero-temp-row {
+  min-height: 105px;
+  margin-top: 10px;
+}
+
+.temperature {
+  font-size: 96px;
+}
+
+.hero-weather-icon {
+  width: 72px;
+  height: 72px;
+}
+
+.condition {
+  margin-top: 3px;
+  font-size: 18px;
+}
+
+.hero-range {
+  margin-top: 6px;
+  font-size: 17px;
+}
+
+.summary-card {
+  padding: 20px 18px 16px;
+}
+
+.summary-text {
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
+.hourly-scroller {
+  grid-auto-columns: 52px;
+}
+
+.hourly-item {
+  min-height: 102px;
+}
+
+.daily-card {
+  margin-top: 16px;
+}
+
+.daily-row {
+  min-height: 52px;
+}
+
+.daily-day,
+.daily-min,
+.daily-max {
+  font-size: 19px;
+}
+
+.metrics-grid {
+  margin-top: 16px;
+  padding-bottom: 8px;
+}
+
+.bottom-nav {
+  bottom: calc(var(--safe-bottom) + 10px);
+}
+
+/* На телефоне приложение занимает экран, но НЕ растягивает контент бесконечно */
+@media (max-width: 480px) {
+  .app-page {
+    padding: 0;
+    place-items: stretch;
+  }
+
+  .phone-shell {
+    width: 100%;
+    height: 100dvh;
+    min-height: 0;
+    max-height: none;
+    border-radius: 0;
+  }
+
+  .screen,
+  .offline-screen {
+    height: 100dvh;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .screen {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .temperature {
+    font-size: 88px;
+  }
+
+  .hero-city-row h1 {
+    font-size: 34px;
+  }
+
+  .summary-text {
+    font-size: 17px;
+  }
+}

@@ -1,0 +1,689 @@
+/* ==========================================================================
+   WEATHER PRO — PATCH 05 LUXURY POLISH
+   Подключается последним: после design-system.css, styles.css, premium-polish.css.
+   Цель: дорогой визуал, лучшие search/settings/offline, финальная полировка home.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Global luxury layer
+   -------------------------------------------------------------------------- */
+
+:root {
+  --lux-white: rgba(255, 255, 255, 0.96);
+  --lux-white-2: rgba(255, 255, 255, 0.76);
+  --lux-white-3: rgba(255, 255, 255, 0.56);
+  --lux-blue-glass: rgba(39, 160, 218, 0.36);
+  --lux-blue-deep: rgba(8, 83, 145, 0.30);
+  --lux-line: rgba(255, 255, 255, 0.22);
+  --lux-shadow: 0 24px 70px rgba(0, 65, 122, 0.22);
+  --lux-inner: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(0, 58, 115, 0.16);
+}
+
+body.app-page {
+  background:
+    radial-gradient(circle at 50% -8%, rgba(111, 208, 255, 0.25), transparent 32%),
+    radial-gradient(circle at 88% 10%, rgba(92, 126, 255, 0.12), transparent 26%),
+    radial-gradient(circle at 8% 88%, rgba(0, 188, 255, 0.12), transparent 28%),
+    linear-gradient(135deg, #04101e 0%, #07192c 52%, #030812 100%);
+}
+
+.phone-shell {
+  overflow: hidden;
+}
+
+.sky-orb,
+.sky-noise {
+  position: absolute;
+  inset: auto;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.sky-orb--sun {
+  width: 210px;
+  height: 210px;
+  left: 50%;
+  top: -86px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.92) 0 18%, rgba(255, 255, 255, 0.26) 37%, transparent 70%);
+  filter: blur(12px);
+  opacity: 0.86;
+  animation: luxSunBreath 7s ease-in-out infinite alternate;
+}
+
+.sky-orb--blue {
+  width: 250px;
+  height: 250px;
+  right: -130px;
+  bottom: 110px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(45, 201, 255, 0.28), transparent 68%);
+  filter: blur(18px);
+  opacity: 0.72;
+}
+
+.sky-noise {
+  inset: 0;
+  opacity: 0.13;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.75) 0 1px, transparent 1px),
+    radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.55) 0 1px, transparent 1px);
+  background-size: 42px 42px, 67px 67px;
+  mix-blend-mode: overlay;
+}
+
+@keyframes luxSunBreath {
+  from { transform: translateX(-50%) scale(0.96); opacity: 0.72; }
+  to { transform: translateX(-50%) scale(1.08); opacity: 0.92; }
+}
+
+/* --------------------------------------------------------------------------
+   2. Home screen final polish
+   -------------------------------------------------------------------------- */
+
+.home-screen {
+  padding-left: 19px;
+  padding-right: 19px;
+  padding-bottom: 116px;
+}
+
+.ios-statusbar {
+  padding: 0 11px;
+  color: var(--lux-white);
+}
+
+.hero-panel {
+  padding-top: 16px;
+  padding-bottom: 20px;
+}
+
+.home-label,
+.page-kicker {
+  margin: 0 0 5px;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-shadow: 0 2px 14px rgba(0, 73, 130, 0.14);
+}
+
+.hero-city-row h1 {
+  font-size: clamp(34px, 10vw, 44px);
+  line-height: 0.98;
+  font-weight: 820;
+  letter-spacing: -0.075em;
+}
+
+.country-chip {
+  min-height: 25px;
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.hero-temp-row {
+  margin-top: 22px;
+  min-height: 104px;
+}
+
+.temperature {
+  font-size: clamp(86px, 25vw, 108px);
+  line-height: 0.76;
+  font-weight: 220;
+}
+
+.hero-weather-icon {
+  width: 76px;
+  height: 76px;
+}
+
+.condition {
+  font-size: 17px;
+  line-height: 1.1;
+}
+
+.hero-range {
+  font-size: 17px;
+  line-height: 1.1;
+}
+
+.summary-card,
+.daily-card,
+.metric-tile,
+.city-card,
+.search-field,
+.settings-row,
+.settings-group,
+.offline-card,
+.bottom-nav {
+  position: relative;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.055)),
+    linear-gradient(180deg, var(--lux-blue-glass), var(--lux-blue-deep));
+  border: 1px solid rgba(255, 255, 255, 0.31);
+  box-shadow:
+    var(--lux-inner),
+    var(--lux-shadow),
+    0 10px 22px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(38px) saturate(190%);
+  -webkit-backdrop-filter: blur(38px) saturate(190%);
+}
+
+.summary-card::after,
+.daily-card::after,
+.metric-tile::after,
+.city-card::after,
+.search-field::after,
+.settings-row::after,
+.settings-group::after,
+.offline-card::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 1px;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.68), transparent);
+  opacity: 0.52;
+}
+
+.summary-card {
+  margin-top: 8px;
+  border-radius: 30px;
+  padding: 21px 18px 18px;
+}
+
+.summary-text {
+  font-size: 17px;
+  font-weight: 760;
+}
+
+.hourly-scroller {
+  grid-auto-columns: 56px;
+  gap: 6px;
+  padding-top: 15px;
+}
+
+.hourly-item {
+  min-height: 98px;
+  border-radius: 18px;
+  transition: transform 220ms var(--ease-spring), background 220ms var(--ease-smooth);
+}
+
+.hourly-item:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hourly-time,
+.hourly-temp {
+  color: rgba(255, 255, 255, 0.96);
+}
+
+.hourly-pop {
+  min-height: 12px;
+  color: rgba(155, 241, 255, 0.95);
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.daily-card {
+  border-radius: 30px;
+  padding: 17px 18px 15px;
+}
+
+.card-title-row {
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--lux-line);
+}
+
+.card-title-row h2 {
+  font-size: 13px;
+  font-weight: 950;
+  letter-spacing: 0.105em;
+}
+
+.daily-row {
+  min-height: 55px;
+}
+
+.daily-row + .daily-row {
+  border-top-color: rgba(255, 255, 255, 0.15);
+}
+
+.daily-day {
+  font-weight: 900;
+}
+
+.temp-bar {
+  height: 7px;
+  background: rgba(16, 125, 181, 0.34);
+}
+
+.temp-bar__range {
+  background: linear-gradient(90deg, #6ae7cf 0%, #c8ee65 52%, #ffe047 100%);
+  box-shadow: 0 0 14px rgba(255, 224, 71, 0.32);
+}
+
+.temp-bar__dot {
+  width: 8px;
+  height: 8px;
+  margin-top: -0.5px;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.32),
+    0 0 12px rgba(255, 255, 255, 0.78);
+}
+
+.metrics-grid {
+  margin-top: 16px;
+  gap: 9px;
+}
+
+.metric-tile {
+  min-height: 78px;
+  border-radius: 23px;
+  padding: 13px 12px;
+}
+
+.metric-label {
+  color: rgba(231, 250, 255, 0.72);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: 0.06em;
+}
+
+.metric-tile strong {
+  font-size: 25px;
+  font-weight: 900;
+}
+
+/* --------------------------------------------------------------------------
+   3. Luxury page headers
+   -------------------------------------------------------------------------- */
+
+.luxe-page {
+  padding-left: 23px;
+  padding-right: 23px;
+  padding-bottom: 115px;
+}
+
+.page-hero {
+  margin: 16px 0 18px;
+  text-align: center;
+}
+
+.page-hero h1 {
+  margin: 0;
+  color: var(--lux-white);
+  font-size: 37px;
+  line-height: 0.96;
+  font-weight: 850;
+  letter-spacing: -0.075em;
+  text-shadow:
+    0 12px 34px rgba(0, 78, 140, 0.20),
+    0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.page-hero p:not(.page-kicker) {
+  max-width: 285px;
+  margin: 11px auto 0;
+  color: rgba(255, 255, 255, 0.70);
+  font-size: 13px;
+  line-height: 1.28;
+  font-weight: 650;
+}
+
+/* --------------------------------------------------------------------------
+   4. Search page
+   -------------------------------------------------------------------------- */
+
+.luxe-search-screen {
+  padding-top: 8px;
+}
+
+.luxe-search-field {
+  height: 54px;
+  margin-bottom: 12px;
+  padding: 0 18px;
+  border-radius: 23px;
+}
+
+.luxe-search-field svg {
+  width: 20px;
+  height: 20px;
+  margin-right: 12px;
+  stroke-width: 2.2;
+}
+
+.luxe-search-field input {
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.quick-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin-bottom: 22px;
+}
+
+.quick-chip {
+  min-height: 38px;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.90);
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.08)),
+    rgba(39, 160, 218, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 12px 28px rgba(0, 83, 145, 0.13);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.luxe-section-title {
+  margin-bottom: 12px;
+}
+
+.luxe-section-title h2 {
+  margin: 0;
+  font-size: 23px;
+  line-height: 1;
+  font-weight: 850;
+  letter-spacing: -0.06em;
+}
+
+.luxe-section-title span {
+  font-size: 34px;
+  opacity: 0.72;
+}
+
+.luxe-city-list {
+  gap: 12px;
+}
+
+.luxe-city-list .city-card {
+  min-height: 67px;
+  border-radius: 25px;
+  padding: 0 18px;
+}
+
+.city-card > span:first-child {
+  max-width: 230px;
+  font-size: 17px;
+  line-height: 1.22;
+  font-weight: 850;
+  letter-spacing: -0.045em;
+}
+
+.city-weather {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+/* --------------------------------------------------------------------------
+   5. Settings page
+   -------------------------------------------------------------------------- */
+
+.luxe-settings-screen {
+  padding-top: 8px;
+}
+
+.luxe-settings-screen .page-hero {
+  text-align: left;
+  margin-top: 17px;
+  margin-bottom: 22px;
+}
+
+.luxe-settings-screen .page-kicker {
+  text-align: left;
+}
+
+.luxe-settings-screen .page-hero h1 {
+  font-size: 39px;
+}
+
+.luxe-settings-screen .page-hero p {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.luxe-settings-card {
+  min-height: 67px;
+  border-radius: 25px;
+  padding: 0 17px;
+  margin-top: 12px;
+}
+
+.settings-group.luxe-settings-card {
+  min-height: 76px;
+  align-items: center;
+  padding-top: 0;
+}
+
+.luxe-settings-card > div {
+  display: grid;
+  gap: 5px;
+}
+
+.luxe-settings-card span,
+.settings-label {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 15px;
+  font-weight: 850;
+  letter-spacing: -0.035em;
+}
+
+.luxe-settings-card small {
+  color: rgba(225, 249, 255, 0.60);
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.luxe-settings-card strong {
+  color: rgba(255, 255, 255, 0.80);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.segmented {
+  width: 150px;
+  height: 35px;
+  padding: 4px;
+  border-radius: 14px;
+  background: rgba(19, 126, 181, 0.22);
+}
+
+.segment {
+  border-radius: 11px;
+  font-weight: 900;
+}
+
+.segment.is-active {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.18));
+}
+
+.switch {
+  width: 50px;
+  height: 29px;
+  padding: 4px;
+  background: rgba(18, 122, 178, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.switch span {
+  width: 19px;
+  height: 19px;
+}
+
+.switch.is-on {
+  background: linear-gradient(90deg, #23ef5c, #19d76c);
+  box-shadow: 0 0 22px rgba(35, 239, 92, 0.28);
+}
+
+.switch.is-on span {
+  transform: translateX(21px);
+}
+
+/* --------------------------------------------------------------------------
+   6. Offline page
+   -------------------------------------------------------------------------- */
+
+.luxe-offline-screen {
+  padding-top: 8px;
+}
+
+.luxe-offline-card {
+  max-width: 310px;
+  min-height: 330px;
+  border-radius: 34px;
+  padding: 30px 24px;
+}
+
+.luxe-offline-card .page-kicker {
+  margin-bottom: 0;
+  color: rgba(255, 255, 255, 0.58);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.luxe-offline-card h1 {
+  margin-top: 0;
+  font-size: 36px;
+  line-height: 0.92;
+  font-weight: 850;
+}
+
+.luxe-offline-card p:not(.page-kicker) {
+  max-width: 230px;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.wifi-icon {
+  transform: scale(1.12);
+  filter: drop-shadow(0 15px 28px rgba(0, 70, 122, 0.22));
+}
+
+.retry-button {
+  height: 43px;
+  min-width: 130px;
+  font-size: 14px;
+  font-weight: 900;
+  border-radius: 999px;
+}
+
+/* --------------------------------------------------------------------------
+   7. Navigation
+   -------------------------------------------------------------------------- */
+
+.luxe-nav {
+  width: 220px;
+  height: 62px;
+  padding: 7px;
+  border-radius: 999px;
+  overflow: visible;
+}
+
+.nav-ambient {
+  position: absolute;
+  inset: -18px 12px -10px;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.28), transparent 66%);
+  filter: blur(12px);
+  opacity: 0.65;
+}
+
+.luxe-nav .nav-link {
+  height: 48px;
+}
+
+.luxe-nav .nav-link.is-active {
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   8. JS-generated states
+   -------------------------------------------------------------------------- */
+
+.city-card:not(.glass) {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.055)),
+    linear-gradient(180deg, var(--lux-blue-glass), var(--lux-blue-deep));
+  border: 1px solid rgba(255, 255, 255, 0.31);
+  box-shadow: var(--lux-inner), var(--lux-shadow);
+  backdrop-filter: blur(38px) saturate(190%);
+  -webkit-backdrop-filter: blur(38px) saturate(190%);
+}
+
+.luxe-message {
+  min-height: 22px;
+  margin-top: 13px;
+  padding: 0 4px;
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 750;
+}
+
+/* --------------------------------------------------------------------------
+   9. Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 390px) {
+  .luxe-page,
+  .home-screen {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .page-hero h1,
+  .luxe-settings-screen .page-hero h1 {
+    font-size: 35px;
+  }
+
+  .luxe-city-list .city-card {
+    min-height: 64px;
+  }
+
+  .city-card > span:first-child {
+    max-width: 210px;
+    font-size: 16px;
+  }
+
+  .luxe-settings-card span,
+  .settings-label {
+    font-size: 14px;
+  }
+
+  .segmented {
+    width: 136px;
+  }
+}
+
+@media (max-width: 360px) {
+  .summary-card,
+  .daily-card {
+    border-radius: 25px;
+  }
+
+  .daily-row {
+    min-height: 51px;
+  }
+
+  .quick-row {
+    grid-template-columns: 1fr;
+  }
+}

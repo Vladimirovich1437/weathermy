@@ -1,0 +1,474 @@
+/* ==========================================================================
+   WEATHER PRO — FINAL FIX 07
+   Цель: стабилизировать интерфейс после luxury-полировки.
+   Исправляет:
+   — главный экран перестал быть слишком сжатым;
+   — почасовой прогноз снова виден;
+   — нижняя навигация без квадратной подложки;
+   — карточки имеют чистые скругления;
+   — все страницы остаются в фиксированном мобильном viewport.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Stable iPhone viewport
+   -------------------------------------------------------------------------- */
+
+:root {
+  --app-width: 390px;
+  --app-height: 844px;
+  --safe-bottom-final: 24px;
+}
+
+.app-page {
+  min-height: 100dvh !important;
+  padding: 14px !important;
+  display: grid !important;
+  place-items: center !important;
+  background:
+    radial-gradient(circle at 50% -10%, rgba(118, 211, 255, 0.22), transparent 32%),
+    radial-gradient(circle at 96% 8%, rgba(87, 143, 255, 0.13), transparent 28%),
+    linear-gradient(135deg, #04101e 0%, #06182a 52%, #020711 100%) !important;
+}
+
+.phone-shell {
+  width: min(100%, var(--app-width)) !important;
+  height: min(var(--app-height), calc(100dvh - 28px)) !important;
+  min-height: 0 !important;
+  max-height: var(--app-height) !important;
+  border-radius: 38px !important;
+  overflow: hidden !important;
+  position: relative !important;
+  box-shadow:
+    0 34px 90px rgba(0, 0, 0, 0.58),
+    0 0 0 1px rgba(255, 255, 255, 0.14),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06) !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Screen scroll behavior
+   -------------------------------------------------------------------------- */
+
+.screen,
+.home-screen,
+.search-screen,
+.settings-screen,
+.offline-screen {
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain !important;
+  scrollbar-width: none !important;
+  padding-bottom: 126px !important;
+}
+
+.screen::-webkit-scrollbar,
+.home-screen::-webkit-scrollbar,
+.search-screen::-webkit-scrollbar,
+.settings-screen::-webkit-scrollbar,
+.offline-screen::-webkit-scrollbar {
+  display: none !important;
+}
+
+.home-screen {
+  padding: 5px 21px 126px !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Clean rounded glass cards
+   -------------------------------------------------------------------------- */
+
+.summary-card,
+.daily-card,
+.metric-tile,
+.metric-mini,
+.city-card,
+.search-field,
+.settings-row,
+.settings-group,
+.offline-card {
+  border-radius: 28px !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.07)),
+    linear-gradient(180deg, rgba(50, 169, 224, 0.36), rgba(9, 93, 154, 0.28)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    inset 0 -1px 0 rgba(0, 64, 120, 0.16),
+    0 22px 58px rgba(0, 75, 135, 0.20),
+    0 8px 22px rgba(0, 0, 0, 0.08) !important;
+  backdrop-filter: blur(36px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(36px) saturate(190%) !important;
+}
+
+.summary-card::before,
+.summary-card::after,
+.daily-card::before,
+.daily-card::after,
+.metric-tile::before,
+.metric-tile::after,
+.metric-mini::before,
+.metric-mini::after,
+.city-card::before,
+.city-card::after,
+.search-field::before,
+.search-field::after,
+.settings-row::before,
+.settings-row::after,
+.settings-group::before,
+.settings-group::after,
+.offline-card::before,
+.offline-card::after {
+  border-radius: inherit !important;
+}
+
+.summary-card > *,
+.daily-card > *,
+.metric-tile > *,
+.city-card > *,
+.search-field > *,
+.settings-row > *,
+.settings-group > *,
+.offline-card > * {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Home hero: not squeezed, not oversized
+   -------------------------------------------------------------------------- */
+
+.ios-statusbar {
+  height: 31px !important;
+  min-height: 31px !important;
+  padding: 0 12px !important;
+}
+
+.hero-panel {
+  padding: 12px 0 20px !important;
+}
+
+.home-label {
+  margin: 0 0 6px !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  color: rgba(255, 255, 255, 0.66) !important;
+}
+
+.hero-city-row h1 {
+  font-size: 41px !important;
+  line-height: 0.98 !important;
+  font-weight: 850 !important;
+  letter-spacing: -0.075em !important;
+}
+
+.country-chip {
+  margin-top: 10px !important;
+  min-height: 25px !important;
+}
+
+.hero-temp-row {
+  min-height: 105px !important;
+  margin-top: 21px !important;
+  gap: 13px !important;
+}
+
+.temperature {
+  font-size: 102px !important;
+  line-height: 0.78 !important;
+  font-weight: 230 !important;
+  letter-spacing: -0.105em !important;
+}
+
+.hero-weather-icon {
+  width: 76px !important;
+  height: 76px !important;
+}
+
+.condition {
+  margin-top: 1px !important;
+  font-size: 17px !important;
+  line-height: 1.1 !important;
+  font-weight: 850 !important;
+}
+
+.hero-range {
+  margin-top: 8px !important;
+  font-size: 17px !important;
+  line-height: 1.1 !important;
+  font-weight: 850 !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Summary card: hourly forecast visible again
+   -------------------------------------------------------------------------- */
+
+.summary-card {
+  min-height: 186px !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 7px 0 0 !important;
+  padding: 20px 18px 18px !important;
+  border-radius: 30px !important;
+}
+
+.summary-text {
+  display: block !important;
+  margin: 0 0 16px !important;
+  font-size: 17px !important;
+  line-height: 1.28 !important;
+  font-weight: 780 !important;
+  color: rgba(255, 255, 255, 0.96) !important;
+}
+
+.hourly-scroller {
+  display: grid !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  min-height: 103px !important;
+  height: auto !important;
+  max-height: none !important;
+  grid-auto-flow: column !important;
+  grid-auto-columns: 56px !important;
+  gap: 7px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  padding: 15px 0 2px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.22) !important;
+  scrollbar-width: none !important;
+}
+
+.hourly-scroller::-webkit-scrollbar {
+  display: none !important;
+}
+
+.hourly-item {
+  display: grid !important;
+  min-height: 95px !important;
+  height: auto !important;
+  justify-items: center !important;
+  align-content: space-between !important;
+  gap: 7px !important;
+}
+
+.hourly-time {
+  font-size: 14px !important;
+  font-weight: 900 !important;
+}
+
+.hourly-icon {
+  width: 31px !important;
+  height: 31px !important;
+}
+
+.hourly-temp {
+  font-size: 18px !important;
+  font-weight: 900 !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. Daily forecast: normal card and scroll instead of squeezing
+   -------------------------------------------------------------------------- */
+
+.daily-card {
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 16px 0 0 !important;
+  padding: 16px 18px 15px !important;
+  border-radius: 30px !important;
+}
+
+.daily-list {
+  display: grid !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.daily-row {
+  min-height: 54px !important;
+  grid-template-columns: 82px 42px 42px 1fr 42px !important;
+  gap: 8px !important;
+}
+
+.daily-day {
+  font-size: 19px !important;
+  font-weight: 900 !important;
+}
+
+.daily-min,
+.daily-max {
+  font-size: 18px !important;
+  font-weight: 900 !important;
+}
+
+.metrics-grid {
+  margin-top: 16px !important;
+  padding-bottom: 8px !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Bottom navigation: no square, fixed premium capsule
+   -------------------------------------------------------------------------- */
+
+.nav-ambient,
+.bottom-nav::before,
+.bottom-nav::after,
+.luxe-nav::before,
+.luxe-nav::after {
+  display: none !important;
+  content: none !important;
+}
+
+.bottom-nav,
+.luxe-nav {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 26px !important;
+  z-index: 900 !important;
+  width: 220px !important;
+  height: 62px !important;
+  padding: 7px !important;
+  transform: translateX(-50%) !important;
+  border-radius: 999px !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  align-items: center !important;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.10)),
+    rgba(31, 156, 218, 0.46) !important;
+  border: 1px solid rgba(255, 255, 255, 0.36) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(0, 67, 122, 0.18),
+    0 24px 56px rgba(0, 67, 125, 0.34),
+    0 8px 22px rgba(0, 0, 0, 0.16) !important;
+  backdrop-filter: blur(34px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(190%) !important;
+}
+
+.bottom-nav .nav-link,
+.luxe-nav .nav-link {
+  position: relative !important;
+  z-index: 2 !important;
+  width: 100% !important;
+  height: 48px !important;
+  border-radius: 999px !important;
+  display: grid !important;
+  place-items: center !important;
+  color: rgba(255, 255, 255, 0.78) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.bottom-nav .nav-link.is-active,
+.luxe-nav .nav-link.is-active {
+  color: #ffffff !important;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.12)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 8px 18px rgba(0, 74, 135, 0.22) !important;
+}
+
+.bottom-nav svg,
+.luxe-nav svg {
+  width: 23px !important;
+  height: 23px !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. Search stays functional and visible
+   -------------------------------------------------------------------------- */
+
+.search-input-fixed,
+.luxe-search-field,
+.search-field {
+  height: 56px !important;
+  min-height: 56px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+#citySearch {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  color: rgba(255, 255, 255, 0.98) !important;
+  background: transparent !important;
+}
+
+/* --------------------------------------------------------------------------
+   9. Mobile tuning
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 480px) {
+  .app-page {
+    padding: 0 !important;
+    place-items: stretch !important;
+  }
+
+  .phone-shell {
+    width: 100% !important;
+    height: 100dvh !important;
+    max-height: none !important;
+    border-radius: 0 !important;
+  }
+
+  .bottom-nav,
+  .luxe-nav {
+    bottom: 24px !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .home-screen,
+  .screen {
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+  }
+
+  .hero-city-row h1 {
+    font-size: 38px !important;
+  }
+
+  .temperature {
+    font-size: 94px !important;
+  }
+
+  .hero-weather-icon {
+    width: 70px !important;
+    height: 70px !important;
+  }
+
+  .summary-card {
+    min-height: 180px !important;
+  }
+
+  .daily-row {
+    grid-template-columns: 74px 38px 38px 1fr 38px !important;
+    gap: 7px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .bottom-nav,
+  .luxe-nav {
+    width: 204px !important;
+  }
+
+  .temperature {
+    font-size: 88px !important;
+  }
+
+  .summary-card {
+    min-height: 176px !important;
+  }
+}

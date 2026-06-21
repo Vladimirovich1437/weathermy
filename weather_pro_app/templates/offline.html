@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="screen offline-screen">
+  <header class="ios-statusbar" aria-hidden="true">
+    <span id="statusTime">15:14</span>
+    <span class="status-icons">
+      <i class="signal-icon"></i>
+      <i class="wifi-status-icon"></i>
+      <i class="battery-icon">75</i>
+    </span>
+  </header>
+
+  <article class="offline-card" role="alert">
+    <p class="page-kicker">Connection lost</p>
+    <h1>Нет<br>интернета</h1>
+    <div class="wifi-icon" aria-hidden="true">
+      <span></span><span></span><span></span><i></i>
+    </div>
+    <p>Проверь подключение к сети и попробуй снова.</p>
+    <button id="retryButton" type="button" class="retry-button">Повторить</button>
+  </article>
+</section>
+
+{% include "partials/nav.html" %}
+{% endblock %}

@@ -1,0 +1,1 @@
+"""Weather Pro application package."""
